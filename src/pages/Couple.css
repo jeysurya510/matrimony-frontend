@@ -1,0 +1,95 @@
+/* Couple page background */
+.couple-page {
+  background: var(--accent-color); /* Cream background */
+}
+
+/* Couple container layout */
+.couple-container {
+  display: flex; /* Flexbox for side-by-side layout */
+  justify-content: space-between; /* Space between items */
+  flex-wrap: wrap; /* Wrap on smaller screens */
+}
+
+/* Individual couple card */
+.couple {
+  flex: 0 0 48%; /* 48% width with no grow/shrink */
+  text-align: center; /* Center content */
+  margin-bottom: 30px; /* Space below */
+}
+
+/* Circular image container */
+.couple-img {
+  width: 250px; /* Fixed width */
+  height: 250px; /* Fixed height (creates circle) */
+  border-radius: 50%; /* Circular shape */
+  overflow: hidden; /* Hide overflow */
+  margin: 0 auto 20px; /* Center and add bottom margin */
+  border: 5px solid var(--primary-color); /* Gold border */
+  position: relative; /* For overlay positioning */
+  cursor: pointer; /* Pointer cursor */
+}
+
+/* Image styling */
+.couple-img img {
+  width: 100%; /* Full container width */
+  height: 100%; /* Full container height */
+  object-fit: cover; /* Cover container without distortion */
+  transition: transform 0.5s ease; /* Smooth scale transition */
+}
+
+/* Scale image on hover */
+.couple-img:hover img {
+  transform: scale(1.1); /* Zoom in slightly */
+}
+
+/* Overlay effect */
+.couple-overlay {
+  position: absolute; /* Position over image */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.8); /* Semi-transparent gold */
+  display: flex; /* Center content */
+  align-items: center;
+  justify-content: center;
+  opacity: 0; /* Start invisible */
+  transition: opacity 0.3s ease; /* Fade transition */
+  border-radius: 50%; /* Match circular shape */
+}
+
+/* Show overlay on hover */
+.couple-img:hover .couple-overlay {
+  opacity: 1; /* Fade in */
+}
+
+/* Overlay text */
+.couple-overlay span {
+  color: var(--light-color); /* White text */
+  font-weight: 600; /* Semi-bold */
+  font-size: 18px; /* Text size */
+}
+
+/* Name styling */
+.couple h3 {
+  font-size: 24px; /* Name size */
+  margin-bottom: 10px; /* Space below name */
+  color: var(--secondary-color); /* Brown color */
+}
+
+/* Description styling */
+.couple p {
+  color: #777; /* Light gray */
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .couple {
+    flex: 0 0 100%; /* Full width on mobile */
+  }
+  
+  .couple-img {
+    width: 200px; /* Smaller image on mobile */
+    height: 200px;
+  }
+}

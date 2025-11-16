@@ -1,0 +1,36 @@
+/* Loading screen container */
+.loading {
+  position: fixed; /* Fixed positioning to cover entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  background: linear-gradient(135deg, #f8f3e9 0%, #fff 100%); /* Cream to white gradient */
+  display: flex; /* Flexbox for centering */
+  flex-direction: column; /* Stack children vertically */
+  justify-content: center; /* Center vertically */
+  align-items: center; /* Center horizontally */
+  z-index: 9999; /* Above all other content */
+}
+
+/* Loading logo styling */
+.loading-logo {
+  font-size: 48px; /* Large text size */
+  font-weight: bold; /* Bold weight */
+  color: #d4af37; /* Gold color */
+  margin-bottom: 20px; /* Space below logo */
+}
+
+/* Loading progress bar */
+.loading-bar {
+  height: 4px; /* Thin bar */
+  background: linear-gradient(90deg, #d4af37, #8b7355); /* Gold to brown gradient */
+  border-radius: 2px; /* Slightly rounded ends */
+}
+
+/* Loading text */
+.loading-text {
+  margin-top: 20px; /* Space above text */
+  color: #8b7355; /* Brown color */
+  font-size: 16px; /* Readable text size */
+}

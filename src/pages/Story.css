@@ -1,0 +1,45 @@
+/* Story container layout */
+.story-container {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  justify-content: space-between; /* Space between image and content */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+/* Story image styling */
+.story-img {
+  flex: 0 0 45%; /* Take 45% width, don't grow or shrink */
+}
+
+.story-img img {
+  width: 100%; /* Full container width */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Story content styling */
+.story-content {
+  flex: 0 0 50%; /* Take 50% width, don't grow or shrink */
+}
+
+.story-content h3 {
+  font-size: 28px; /* Section heading size */
+  margin-bottom: 20px; /* Space below heading */
+  color: var(--secondary-color); /* Brown color */
+}
+
+.story-content p {
+  margin-bottom: 15px; /* Space between paragraphs */
+  color: #555; /* Dark gray text */
+}
+
+/* Responsive design for tablets and mobile */
+@media (max-width: 992px) {
+  .story-img, .story-content {
+    flex: 0 0 100%; /* Full width on smaller screens */
+  }
+  
+  .story-content {
+    margin-top: 30px; /* Add space between image and content when stacked */
+  }
+}

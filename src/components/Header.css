@@ -1,0 +1,133 @@
+/* Header base styles */
+.header {
+  background: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  position: fixed; /* Fixed at top */
+  width: 100%; /* Full width */
+  z-index: 1000; /* Above other content */
+  transition: all 0.3s ease; /* Smooth transitions */
+}
+
+/* Scrolled header state */
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.98); /* More opaque when scrolled */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* Deeper shadow */
+}
+
+/* Navigation container */
+.navbar {
+  display: flex; /* Flexbox layout */
+  justify-content: space-between; /* Space between logo and nav */
+  align-items: center; /* Center vertically */
+  padding: 20px 0; /* Vertical padding */
+}
+
+/* Logo styling */
+.logo a {
+  font-size: 28px; /* Large font size */
+  font-weight: 700; /* Bold weight */
+  color: var(--primary-color); /* Gold color */
+  text-decoration: none; /* Remove underline */
+}
+
+/* Navigation links container */
+.nav-links {
+  display: flex; /* Horizontal layout */
+  list-style: none; /* Remove bullets */
+}
+
+/* Individual navigation item */
+.nav-links li {
+  margin-left: 30px; /* Space between items */
+}
+
+/* Navigation link styling */
+.nav-links a {
+  text-decoration: none; /* Remove underline */
+  color: var(--dark-color); /* Dark text color */
+  font-weight: 500; /* Medium weight */
+  transition: color 0.3s ease; /* Smooth color transition */
+  position: relative; /* For underline effect */
+}
+
+/* Active and hover states */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-color); /* Gold color on active/hover */
+}
+
+/* Underline effect */
+.nav-links a::after {
+  content: ''; /* Required for pseudo-element */
+  position: absolute; /* Position relative to link */
+  width: 0; /* Start with no width */
+  height: 2px; /* Thin line */
+  background: var(--primary-color); /* Gold color */
+  bottom: -5px; /* Position below text */
+  left: 0; /* Start from left */
+  transition: width 0.3s ease; /* Animate width */
+}
+
+/* Expand underline on hover/active */
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%; /* Full width */
+}
+
+/* Mobile menu toggle (hidden on desktop) */
+.menu-toggle {
+  display: none; /* Hidden by default */
+  flex-direction: column; /* Stack bars vertically */
+  cursor: pointer; /* Pointer cursor */
+}
+
+/* Hamburger menu bars */
+.menu-toggle span {
+  width: 25px; /* Bar width */
+  height: 3px; /* Bar height */
+  background: var(--dark-color); /* Dark color */
+  margin: 3px 0; /* Space between bars */
+  transition: 0.3s; /* Smooth transitions */
+}
+
+/* Transform to X when active */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px); /* Rotate and position */
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0; /* Hide middle bar */
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px); /* Rotate and position */
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex; /* Show on mobile */
+  }
+  
+  .nav-links {
+    position: fixed; /* Fixed position */
+    top: 80px; /* Below header */
+    left: -100%; /* Start off-screen */
+    width: 100%; /* Full width */
+    height: calc(100vh - 80px); /* Full height minus header */
+    background: var(--light-color); /* White background */
+    flex-direction: column; /* Stack vertically */
+    align-items: center; /* Center items */
+    padding-top: 50px; /* Top padding */
+    transition: left 0.3s ease; /* Slide animation */
+  }
+  
+  /* Show menu when active */
+  .nav-links.active {
+    left: 0; /* Slide into view */
+  }
+  
+  .nav-links li {
+    margin: 15px 0; /* Vertical spacing */
+  }
+}

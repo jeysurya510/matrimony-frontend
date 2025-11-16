@@ -1,0 +1,107 @@
+/* Events page background */
+.events-page {
+  background: var(--accent-color); /* Cream background */
+}
+
+/* Events container layout */
+.events-container {
+  display: flex; /* Flexbox for horizontal layout */
+  justify-content: space-between; /* Space between events */
+  flex-wrap: wrap; /* Allow wrapping to next line */
+}
+
+/* Individual event card */
+.event {
+  flex: 0 0 30%; /* Each event takes 30% width */
+  background: var(--light-color); /* White background */
+  border-radius: 10px; /* Rounded corners */
+  overflow: hidden; /* Hide overflow for image rounding */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Card shadow */
+  margin-bottom: 30px; /* Space below cards */
+  transition: transform 0.3s ease; /* Smooth transform transition */
+}
+
+/* Lift card on hover */
+.event:hover {
+  transform: translateY(-10px); /* Move up 10px */
+}
+
+/* Event image container */
+.event-img {
+  height: 200px; /* Fixed height */
+  overflow: hidden; /* Hide image overflow */
+  position: relative; /* For overlay positioning */
+}
+
+.event-img img {
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  object-fit: cover; /* Cover container without distortion */
+  transition: transform 0.5s ease; /* Smooth zoom transition */
+}
+
+/* Zoom image on hover */
+.event:hover .event-img img {
+  transform: scale(1.1); /* Scale up image */
+}
+
+/* Event image overlay */
+.event-overlay {
+  position: absolute; /* Position over image */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.8); /* Semi-transparent gold */
+  display: flex; /* Center content */
+  align-items: center;
+  justify-content: center;
+  opacity: 0; /* Start invisible */
+  transition: opacity 0.3s ease; /* Fade transition */
+}
+
+/* Show overlay on hover */
+.event:hover .event-overlay {
+  opacity: 1; /* Fade in */
+}
+
+.event-overlay span {
+  color: var(--light-color); /* White text */
+  font-weight: 600; /* Bold text */
+}
+
+/* Event content styling */
+.event-content {
+  padding: 20px; /* Internal spacing */
+}
+
+.event-content h3 {
+  font-size: 22px; /* Event title size */
+  margin-bottom: 10px; /* Space below title */
+  color: var(--secondary-color); /* Brown color */
+}
+
+.event-content p {
+  color: #777; /* Light gray text */
+  margin-bottom: 15px; /* Space between lines */
+}
+
+/* Icon styling */
+.event-content i {
+  color: var(--primary-color); /* Gold icons */
+  margin-right: 8px; /* Space after icon */
+}
+
+/* Responsive design for tablets */
+@media (max-width: 992px) {
+  .event {
+    flex: 0 0 48%; /* Two events per row on tablets */
+  }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .event {
+    flex: 0 0 100%; /* One event per row on mobile */
+  }
+}

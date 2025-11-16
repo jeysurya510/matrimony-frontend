@@ -1,0 +1,115 @@
+/* Footer base styling */
+footer {
+  background: var(--dark-color); /* Dark background */
+  color: var(--light-color); /* White text */
+  padding: 50px 0 20px; /* Top, horizontal, bottom padding */
+}
+
+/* Footer content layout */
+.footer-content {
+  display: flex; /* Flexbox for columns */
+  justify-content: space-between; /* Space between columns */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  margin-bottom: 30px; /* Space above copyright */
+}
+
+/* Individual footer column */
+.footer-column {
+  flex: 0 0 30%; /* Each column takes 30% width */
+  margin-bottom: 30px; /* Space below columns */
+}
+
+/* Footer column headings */
+.footer-column h3 {
+  font-size: 20px; /* Heading size */
+  margin-bottom: 20px; /* Space below heading */
+  color: var(--primary-color); /* Gold color */
+}
+
+/* Footer paragraph text */
+.footer-column p {
+  margin-bottom: 10px; /* Space between lines */
+  color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+}
+
+/* Icon styling in contact info */
+.footer-column i {
+  color: var(--primary-color); /* Gold icons */
+  margin-right: 10px; /* Space after icon */
+  width: 20px; /* Fixed width for alignment */
+}
+
+/* Social media links container */
+.social-links {
+  display: flex; /* Horizontal layout */
+  list-style: none; /* Remove bullets */
+  margin-top: 20px; /* Space above social links */
+}
+
+/* Individual social link */
+.social-links li {
+  margin-right: 15px; /* Space between icons */
+}
+
+/* Social link styling */
+.social-links a {
+  display: flex; /* Center icon */
+  align-items: center;
+  justify-content: center;
+  width: 40px; /* Fixed size */
+  height: 40px;
+  background: var(--primary-color); /* Gold background */
+  color: var(--light-color); /* White icon */
+  border-radius: 50%; /* Circular shape */
+  text-decoration: none; /* Remove underline */
+  transition: all 0.3s ease; /* Smooth transitions */
+}
+
+/* Social link hover effect */
+.social-links a:hover {
+  background: var(--light-color); /* White background */
+  color: var(--primary-color); /* Gold icon */
+}
+
+/* Quick links list styling */
+.footer-column ul {
+  list-style: none; /* Remove bullets */
+}
+
+.footer-column ul li {
+  margin-bottom: 10px; /* Space between links */
+}
+
+/* Quick links styling */
+.footer-column ul li a {
+  color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+  text-decoration: none; /* Remove underline */
+  transition: color 0.3s ease; /* Smooth color transition */
+}
+
+/* Quick links hover effect */
+.footer-column ul li a:hover {
+  color: var(--primary-color); /* Gold on hover */
+}
+
+/* Copyright section */
+.copyright {
+  text-align: center; /* Center align copyright */
+  padding-top: 20px; /* Space above copyright */
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Subtle top border */
+}
+
+.copyright p {
+  color: rgba(255, 255, 255, 0.6); /* Dimmed text */
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+  .footer-column {
+    flex: 0 0 100%; /* Full width columns on mobile */
+  }
+  
+  .footer-content {
+    flex-direction: column; /* Stack columns vertically */
+  }
+}

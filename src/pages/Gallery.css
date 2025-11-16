@@ -1,0 +1,108 @@
+/* Gallery grid layout */
+.gallery-container {
+  display: grid; /* CSS Grid for layout */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Responsive columns */
+  gap: 15px; /* Space between items */
+}
+
+/* Individual gallery item */
+.gallery-item {
+  position: relative; /* For overlay positioning */
+  overflow: hidden; /* Hide overflow */
+  border-radius: 10px; /* Rounded corners */
+  height: 250px; /* Fixed height */
+  cursor: pointer; /* Pointer cursor on hover */
+}
+
+.gallery-item img {
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  object-fit: cover; /* Cover container without distortion */
+  transition: transform 0.5s ease; /* Smooth zoom transition */
+}
+
+/* Zoom image on hover */
+.gallery-item:hover img {
+  transform: scale(1.1); /* Scale up image */
+}
+
+/* Gallery overlay */
+.gallery-overlay {
+  position: absolute; /* Position over image */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.8); /* Semi-transparent gold */
+  display: flex; /* Center icon */
+  align-items: center;
+  justify-content: center;
+  opacity: 0; /* Start invisible */
+  transition: opacity 0.3s ease; /* Fade transition */
+}
+
+/* Show overlay on hover */
+.gallery-item:hover .gallery-overlay {
+  opacity: 1; /* Fade in */
+}
+
+.gallery-overlay i {
+  color: var(--light-color); /* White icon */
+  font-size: 24px; /* Icon size */
+}
+
+/* Modal styling */
+.gallery-modal {
+  position: fixed; /* Fixed positioning */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9); /* Dark overlay */
+  display: flex; /* Center content */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000; /* Above other content */
+  padding: 20px; /* Padding for small screens */
+}
+
+/* Modal content */
+.modal-content {
+  position: relative; /* For close button positioning */
+  max-width: 90%; /* Maximum width */
+  max-height: 90%; /* Maximum height */
+}
+
+.modal-content img {
+  width: 100%; /* Responsive width */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 10px; /* Rounded corners */
+}
+
+/* Close button */
+.close-modal {
+  position: absolute; /* Position in top right */
+  top: -40px; /* Above image */
+  right: 0;
+  background: none; /* No background */
+  border: none; /* No border */
+  color: var(--light-color); /* White color */
+  font-size: 24px; /* Icon size */
+  cursor: pointer; /* Pointer cursor */
+  transition: color 0.3s ease; /* Color transition */
+}
+
+.close-modal:hover {
+  color: var(--primary-color); /* Gold on hover */
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .gallery-container {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Smaller columns */
+  }
+  
+  .gallery-item {
+    height: 200px; /* Smaller height on mobile */
+  }
+}

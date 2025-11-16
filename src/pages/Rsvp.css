@@ -1,0 +1,79 @@
+/* RSVP page background with overlay */
+.rsvp-page {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') 
+              no-repeat center center/cover; /* Background image with dark overlay */
+  color: var(--light-color); /* White text color */
+  text-align: center; /* Center align all content */
+}
+
+/* RSVP form styling */
+.rsvp-form {
+  max-width: 600px; /* Limit form width */
+  margin: 0 auto; /* Center form horizontally */
+}
+
+/* Form group spacing */
+.form-group {
+  margin-bottom: 20px; /* Space between form fields */
+}
+
+/* Form control styling */
+.form-control {
+  width: 100%; /* Full width */
+  padding: 12px 15px; /* Internal spacing */
+  border: none; /* Remove default border */
+  border-radius: 5px; /* Rounded corners */
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+  font-size: 16px; /* Text size */
+  transition: all 0.3s ease; /* Smooth transitions */
+}
+
+/* Focus state for form controls */
+.form-control:focus {
+  outline: none; /* Remove default outline */
+  background: var(--light-color); /* Solid white background */
+  box-shadow: 0 0 0 2px var(--primary-color); /* Gold focus ring */
+}
+
+/* Placeholder text styling */
+.form-control::placeholder {
+  color: #999; /* Light gray placeholder text */
+}
+
+/* Success message styling */
+.success-message {
+  text-align: center; /* Center align success message */
+  padding: 40px; /* Internal spacing */
+}
+
+/* Success icon styling */
+.success-message i {
+  font-size: 60px; /* Large check icon */
+  color: var(--primary-color); /* Gold color */
+  margin-bottom: 20px; /* Space below icon */
+}
+
+/* Success heading */
+.success-message h3 {
+  font-size: 28px; /* Large heading */
+  margin-bottom: 15px; /* Space below heading */
+  color: var(--light-color); /* White text */
+}
+
+/* Success paragraph */
+.success-message p {
+  font-size: 18px; /* Readable text size */
+  color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+}
+
+/* Mobile responsive design */
+@media (max-width: 768px) {
+  .rsvp-form {
+    padding: 0 20px; /* Add horizontal padding on mobile */
+  }
+  
+  .success-message {
+    padding: 20px; /* Reduce padding on mobile */
+  }
+}
